@@ -1,0 +1,49 @@
+name: Build Syria City APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: تحميل المشروع
+        uses: actions/checkout@v4
+
+      - name: إعداد Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: إعداد Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: تثبيت الحزم
+        run: npm install
+
+      - name: بناء اللعبة
+        run: |
+          npm run build
+          npx cap sync android
+
+      - name: إعداد Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: بناء APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: حفظ APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SyriaCity-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
