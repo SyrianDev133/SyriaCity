@@ -6,6 +6,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -38,7 +41,12 @@ jobs:
         run: npx cap sync android
 
       - name: إعداد Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          log-accepted-android-sdk-licenses: false
+
+      - name: قبول تراخيص Android SDK
+        run: yes | sdkmanager --licenses
 
       - name: بناء APK
         run: |
@@ -51,3 +59,4 @@ jobs:
         with:
           name: SyriaCity-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
