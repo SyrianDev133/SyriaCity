@@ -26,7 +26,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
       - name: تثبيت الحزم
         run: npm install
@@ -46,7 +46,7 @@ jobs:
           log-accepted-android-sdk-licenses: false
 
       - name: قبول تراخيص Android SDK
-        run: yes | sdkmanager --licenses
+        run: yes | sdkmanager --licenses || true
 
       - name: بناء APK
         run: |
