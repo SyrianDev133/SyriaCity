@@ -28,10 +28,14 @@ jobs:
       - name: تثبيت الحزم
         run: npm install
 
-      - name: بناء اللعبة
-        run: |
-          npm run build
-          npx cap sync android
+      - name: بناء ملفات اللعبة
+        run: npm run build
+
+      - name: إضافة منصة أندرويد
+        run: npx cap add android
+
+      - name: مزامنة ملفات أندرويد
+        run: npx cap sync android
 
       - name: إعداد Android SDK
         uses: android-actions/setup-android@v3
