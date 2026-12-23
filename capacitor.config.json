@@ -1,0 +1,6 @@
+{
+  "appId": "com.syriacity.openworld",
+  "appName": "Syria City",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

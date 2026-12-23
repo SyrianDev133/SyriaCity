@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#111820" />
+  <title>مدينة سوريا - عالم مفتوح</title>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="hud">
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark">SC</span><div><b>SYRIA CITY</b><small>عالم مفتوح</small></div></div>
+      <div class="stats"><span>♥ <b id="health">100</b></span><span>◆ <b id="cash">250</b> $</span><span id="wanted" class="wanted">☆☆☆☆☆</span></div>
+    </div>
+    <div class="mission"><small>المهمة الحالية</small><b id="missionTitle">بداية الطريق</b><span id="missionText">توجّه إلى العلامة الذهبية لبدء أول مهمة.</span></div>
+    <div class="toast" id="toast">أهلاً بك في المدينة</div>
+    <div class="controls">
+      <div class="stick-area" id="stick"><div class="stick" id="stickKnob"></div></div>
+      <div class="right-controls">
+        <button id="actionBtn" class="action">تفاعل</button>
+        <button id="jumpBtn" class="round">قفز</button>
+        <button id="carBtn" class="round">سيارة</button>
+      </div>
+    </div>
+    <div class="help">اسحب يساراً للحركة • اسحب يميناً لتدوير الكاميرا • اقترب من السيارة واضغط سيارة</div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
